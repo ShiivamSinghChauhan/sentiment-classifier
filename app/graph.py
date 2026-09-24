@@ -86,6 +86,17 @@ Fix the output and return ONLY valid JSON."""
     chain = retry_prompt_template | llm
 
     return chain
+
+def _fallback(feedback: str, reason: str) -> dict:
+    return {
+        "sentiment": "neutral",
+        "confidence": 0.0,
+        "category": "general",
+        "urgency": "low",
+        "summary": feedback[:120],
+        "action_items": "Review manually",
+        "error": reason,
+    }
 class ClassifyState(TypedDict):
 
     feedback: str
